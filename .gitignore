@@ -1,0 +1,19 @@
+# Secrets
+.env
+config/contacts.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runtime output
+logs/*.log
+screenshots/screenshot_*.png
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

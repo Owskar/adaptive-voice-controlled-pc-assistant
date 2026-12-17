@@ -2,12 +2,14 @@
 import requests
 import streamlit as st
 
+from config.settings import Config
+
 
 class WeatherService:
     def __init__(self):
-        # Using a free API key - you should replace this with your own from OpenWeatherMap
-        self.api_key = "bd5e378503939ddaee76f12ad7a97608"
-        self.base_url = "http://api.openweathermap.org/data/2.5/weather"
+        # OpenWeatherMap key, read from WEATHER_API_KEY in .env
+        self.api_key = Config.WEATHER_API_KEY
+        self.base_url = "https://api.openweathermap.org/data/2.5/weather"
 
     def get_weather(self, city):
         try:

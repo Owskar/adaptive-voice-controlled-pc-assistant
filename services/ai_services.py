@@ -2,11 +2,13 @@
 import google.generativeai as genai
 import streamlit as st
 
+from config.settings import Config
+
 
 class AIServices:
     def __init__(self):
-        # Replace with your API key from Google AI Studio
-        self.api_key = "YOUR_API_KEY"
+        # Gemini key from Google AI Studio, read from GEMINI_API_KEY in .env
+        self.api_key = Config.GEMINI_API_KEY
         genai.configure(api_key=self.api_key)
         self.model = genai.GenerativeModel("gemini-3-flash-preview")
 

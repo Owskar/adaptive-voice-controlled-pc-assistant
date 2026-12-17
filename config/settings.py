@@ -1,33 +1,43 @@
 # config/settings.py
 
+import json
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+_CONTACTS_FILE = Path(__file__).with_name("contacts.json")
+
+
+def _load_contacts():
+    """Read the email address book from config/contacts.json (not committed)."""
+    if _CONTACTS_FILE.exists():
+        with open(_CONTACTS_FILE, encoding="utf-8") as f:
+            return json.load(f)
+    return {}
+
 
 class Config:
-    # API Keys
-    WOLFRAM_APP_ID = "7KVR96-HUHX5VG3JL"
-    # GENAI_API_KEY = "AIzaSyDOhz3gyd2MR8HoeuHs46dR10DlLiT51xQ"
-    GEMINI_API_KEY="AIzaSyDDbSBW2nKg2c9UwGjG5y4H8BDgXT2vhuA"
-    WEATHER_API_KEY = "bd5e378503939ddaee76f12ad7a97608"
-    NEWS_API_KEY = "de44005bae66482eb56abc8cc5a6ea68"
+    # API keys are read from environment variables or a local .env file.
+    # Copy .env.example to .env and fill in your own keys.
+    WOLFRAM_APP_ID = os.getenv("WOLFRAM_APP_ID", "")
+    GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+    WEATHER_API_KEY = os.getenv("WEATHER_API_KEY", "")
+    NEWS_API_KEY = os.getenv("NEWS_API_KEY", "")
 
-    # Email Settings
-    EMAIL_FROM = "oskarganbawale@gmail.com"
-    EMAIL_PASSWORD = "ocfj bswm nxzf grjq"
-    SMTP_SERVER = "smtp.gmail.com"
-    SMTP_PORT = 587
+    # Email settings (use a Gmail app password, never your account password)
+    EMAIL_FROM = os.getenv("EMAIL_FROM", "")
+    EMAIL_PASSWORD = os.getenv("EMAIL_PASSWORD", "")
+    SMTP_SERVER = os.getenv("SMTP_SERVER", "smtp.gmail.com")
+    SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
 
-    # Email Contact List
-    EMAIL_CONTACTS = {
-        "Ritesh Gurav": "riteshgurav001@gmail.com",
-        "samruddhi patil": "samruddhi1406@gmail.com",
-        "sanika chavan": "sanikachavan2034@gmail.com",
-        "Mansi Jadhav": "manujadhav276@gmail.com",
-        "Nikhil": "nikhil.ishware01@gmail.com",
-        "shruti": "shrutitiwari1327@gmail.com",
-        # Add more contacts as needed
-    }
+    # Address book: {"Name": "email@example.com"}, kept in config/contacts.json
+    EMAIL_CONTACTS = _load_contacts()
 
-    # File Paths
-    MUSIC_DIR = "C:\\Users\\Admin\\Music"
+    # Folder the music player reads from
+    MUSIC_DIR = os.getenv("MUSIC_DIR", str(Path.home() / "Music"))
 
     # Available Functionalities
     FUNCTIONALITIES = [
