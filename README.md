@@ -1,5 +1,10 @@
 # 🎙️ Adaptive Voice Controlled PC Assistant
 
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+![Gemini](https://img.shields.io/badge/Google%20Gemini-8E75B2?logo=googlegemini&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 An intelligent voice-controlled desktop assistant built with Python and Streamlit that enables users to control their computer through natural voice commands. The assistant can automate desktop tasks, retrieve information from external APIs, manage applications, provide system information, and deliver responses through both voice and visual interfaces.
 
 ## 🚀 Features
@@ -153,6 +158,26 @@ source venv/bin/activate
 ```bash
 pip install -r requirements.txt
 ```
+
+### Configure API Keys
+
+Keys and email settings are read from a `.env` file, which is never committed:
+
+```bash
+cp .env.example .env              # Windows: copy .env.example .env
+```
+
+Fill in the values you need in `.env`:
+
+| Variable | Used for | Where to get it |
+|---|---|---|
+| `GEMINI_API_KEY` | AI answers | [Google AI Studio](https://aistudio.google.com/app/apikey) |
+| `WEATHER_API_KEY` | Weather | [OpenWeatherMap](https://openweathermap.org/api) |
+| `NEWS_API_KEY` | News headlines | [NewsAPI](https://newsapi.org) |
+| `WOLFRAM_APP_ID` | Factual queries | [Wolfram|Alpha Developer Portal](https://developer.wolframalpha.com) |
+| `EMAIL_FROM`, `EMAIL_PASSWORD` | Sending email | A Gmail address and an [app password](https://myaccount.google.com/apppasswords) |
+
+To send emails by name ("send email to Alex"), copy `config/contacts.example.json` to `config/contacts.json` and add your contacts. That file is also ignored by git.
 
 ---
 
